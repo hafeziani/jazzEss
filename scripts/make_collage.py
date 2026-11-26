@@ -1,7 +1,17 @@
-import sys, glob, os
+"""Build a 5x4 collage of the Jazzwise top 20 covers (rank 1-20).
+
+Usage:  python3 scripts/make_collage.py [output.jpg]
+Default output: assets/collage_top20.jpg   (requires Pillow)
+"""
+import json, os, sys
 from PIL import Image, ImageOps
-src, out = sys.argv[1], sys.argv[2]
-files = sorted(f for f in glob.glob(os.path.join(src, "*")) if f.lower().endswith((".jpg",".png")) and os.path.basename(f)[:2].isdigit())
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "assets", "collage_top20.jpg")
+src = open(os.path.join(ROOT, "data", "albums.js"), encoding="utf-8").read()
+albums = json.loads(src[src.index("["): src.rindex("]") + 1])
+files = [os.path.join(ROOT, a["img"]) for a in sorted((a for a in albums if a.get("rank")), key=lambda a: a["rank"])]
+
 cols, rows, tile, gap = 5, 4, 400, 8
 W, H = cols*tile + (cols+1)*gap, rows*tile + (rows+1)*gap
 canvas = Image.new("RGB", (W, H), "white")
