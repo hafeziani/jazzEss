@@ -17,7 +17,7 @@ scripts/fetch_covers.py download missing covers from Wikipedia infoboxes
 scripts/sort_albums.py  sort chronologically and renumber covers to match
 scripts/fetch_links.py  look up Apple Music links ("apple" field) via the iTunes Search API
 scripts/make_collage.py build assets/collage_top20.jpg from Jazzwise #1-20 (needs Pillow)
-assets/                 generated images
+assets/                 site icon (icon.svg + PNG fallbacks) and generated images
 ```
 
 ## Adding an album
