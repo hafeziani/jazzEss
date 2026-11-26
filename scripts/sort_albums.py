@@ -12,9 +12,10 @@ DATA = os.path.join(ROOT, "data", "albums.js")
 HEADER = (
     "// Album data, in chronological order (see scripts/sort_albums.py).\n"
     "// rank = position in Jazzwise's \"100 Jazz Albums That Shook the World\"; absent for added picks.\n"
+    "// apple = Apple Music album link (scripts/fetch_links.py; reviewed by hand).\n"
     "// After adding entries: python3 scripts/fetch_covers.py && python3 scripts/sort_albums.py\n"
 )
-FIELDS = ["n", "artist", "album", "label", "year", "img", "list", "rank", "wiki"]
+FIELDS = ["n", "artist", "album", "label", "year", "img", "list", "rank", "wiki", "apple"]
 
 
 def load():

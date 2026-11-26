@@ -5,7 +5,7 @@ A browsable cover wall of essential jazz albums, in chronological order (by reco
 - **100 albums** from Jazzwise's *100 Jazz Albums That Shook the World* — their original rank is kept as `rank` and shown on hover ("Jazzwise #N").
 - **22 supplementary essentials** missing from that list (hard bop, West Coast, swing era, spiritual jazz, fusion, contemporary).
 
-Hover a cover for its details; click for a lightbox (← / → to navigate, Esc to close).
+Hover a cover for its details; click for a lightbox with a **Listen on Apple Music** link (← / → to navigate, Esc to close).
 
 ## Layout
 
@@ -15,6 +15,7 @@ data/albums.js          album data (single source of truth), chronological
 covers/NNN_Artist_-_Album.jpg|png   NNN = chronological position
 scripts/fetch_covers.py download missing covers from Wikipedia infoboxes
 scripts/sort_albums.py  sort chronologically and renumber covers to match
+scripts/fetch_links.py  look up Apple Music links ("apple" field) via the iTunes Search API
 scripts/make_collage.py build assets/collage_top20.jpg from Jazzwise #1-20 (needs Pillow)
 assets/                 generated images
 ```
@@ -29,6 +30,12 @@ assets/                 generated images
 2. `python3 scripts/fetch_covers.py` — downloads covers that don't exist yet. Check the result; if
    Wikipedia's image is low-res or not square, the Cover Art Archive (MusicBrainz) usually has a better scan.
 3. `python3 scripts/sort_albums.py` — puts it in chronological place and renames cover files.
+4. `python3 scripts/fetch_links.py` — adds the Apple Music link. **Review its output**: it matches by
+   title similarity, so same-titled albums by other artists can slip through (fix those by hand).
+
+Six albums have no Apple Music link because they aren't in its catalog: Django Reinhardt's *Rétrospective*,
+Dizzy Gillespie's *Shaw 'Nuff*, *Lester Young/Buddy Rich Trio*, Brötzmann's *Machine Gun*,
+John Surman's *Tales of the Algonquin* and Naked City's *Naked City*.
 
 ## Added essentials
 

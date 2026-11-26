@@ -65,6 +65,12 @@
   .lightbox .cap .n { font-family: "Bebas Neue", Impact, sans-serif; font-size: 40px; line-height: 1; }
   .lightbox .cap .t { font-weight: 600; font-size: 18px; margin-top: 4px; }
   .lightbox .cap .m { color: #bbb; font-size: 14px; margin-top: 4px; }
+  .lightbox .listen {
+    display: inline-block; margin-top: 14px; padding: 8px 16px; border: 1px solid #fff; border-radius: 999px;
+    color: #fff; text-decoration: none; font: 600 12px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .lightbox .listen:hover, .lightbox .listen:focus-visible { background: #fff; color: #000; }
+  .lightbox .listen[hidden] { display: none; }
   .lightbox .nav {
     position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 0;
     color: #fff; font-size: 44px; cursor: pointer; padding: 12px; opacity: .7;
@@ -80,7 +86,7 @@
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Album cover">
   <button class="nav prev" aria-label="Previous">‹</button>
   <img alt="">
-  <div class="cap"><div class="n"></div><div class="t"></div><div class="m"></div></div>
+  <div class="cap"><div class="n"></div><div class="t"></div><div class="m"></div><a class="listen" target="_blank" rel="noopener" hidden>Listen on Apple Music ↗</a></div>
   <button class="nav next" aria-label="Next">›</button>
 </div>
 
@@ -119,11 +125,15 @@ function show(i) {
   lb.querySelector(".n").textContent = a.year;
   lb.querySelector(".t").textContent = a.album;
   lb.querySelector(".m").textContent = [a.artist, a.label, a.rank && `Jazzwise #${a.rank}`].filter(Boolean).join(" · ");
+  const listen = lb.querySelector(".listen");
+  listen.hidden = !a.apple;
+  if (a.apple) { listen.href = a.apple; listen.setAttribute("aria-label", `Listen to ${a.album} on Apple Music`); }
   lb.classList.add("open");
 }
 function step(d) { show((cur + d + ALBUMS.length) % ALBUMS.length); }
 grid.addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) show(+t.dataset.i); });
 lb.addEventListener("click", e => {
+  if (e.target.closest(".listen")) return; // let the link open; don't close the lightbox
   if (e.target.closest(".prev")) return step(-1);
   if (e.target.closest(".next")) return step(1);
   lb.classList.remove("open");
